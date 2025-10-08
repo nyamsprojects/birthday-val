@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday Toto Val 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--accent:#ff6b81;--soft:#ffdfe6;}
+html,body{height:100%;margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto;}
+body{background:var(--bg);-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+.bg-gradient{position:fixed;inset:0;background: linear-gradient(120deg,#3b1642 0%, #6a2c6f 30%, #ff7fb3 60%, #ffd1e0 100%);background-size:200% 200%;animation:gradientShift 20s ease-in-out infinite;filter: blur(18px) saturate(110%);z-index:0;pointer-events:none;opacity:0.85;}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.vignette{position:fixed;inset:0;background: radial-gradient(60% 50% at 50% 30%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.25) 60%, rgba(0,0,0,0.6) 100%);z-index:1;pointer-events:none;}
+.stage{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;}
+.card{position:relative;width:100%;max-width:980px;min-height:420px;border-radius:20px;overflow:visible;background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter: blur(6px);border: 1px solid rgba(255,255,255,0.04);box-shadow:0 12px 60px rgba(0,0,0,0.6);padding:28px 18px;box-sizing:border-box;text-align:center;}
+.top-note{color:var(--soft);font-size:clamp(14px,2.2vw,18px);margin-bottom:8px;}
+.greeting h1{margin:0;font-family:'Great Vibes',cursive;font-size:clamp(28px,6vw,56px);letter-spacing:0.02em;color:#fff;text-shadow:0 10px 30px rgba(128,40,80,0.15);}
+.greeting p{margin:6px 0 0;color:rgba(255,223,230,0.95);font-size:clamp(13px,2.2vw,16px);}
+.photo-row{display:flex;gap:14px;align-items:center;justify-content:center;margin-top:18px;flex-wrap:wrap;}
+.photo-circle{width:90px;height:90px;border-radius:50%;overflow:hidden;border:4px solid rgba(255,255,255,0.08);box-shadow: inset 0 -8px 20px rgba(0,0,0,0.25);background-size:cover;background-position:center;}
+.controls{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:22px;}
+.btn{background: linear-gradient(90deg,var(--accent),#ffb86b);color:#081020;padding:10px 18px;border-radius:999px;border:none;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,0.45);}
+.hint{color:rgba(255,255,255,0.85);font-size:13px;padding:8px 12px;border-radius:999px;background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);}
+.footer{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;color:rgba(255,255,255,0.8);font-size:13px;z-index:10;}
+.hearts,.confetti,.balloons{position:absolute;inset:0;pointer-events:none;z-index:3;}
+@media (max-width:520px){.card{border-radius:14px;padding:14px}.photo-circle{width:64px;height:64px}}
+.final-outro{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:40;pointer-events:none;opacity:0;transition:opacity 1.2s ease;}
+.final-outro.show{opacity:1;}
+.final-outro .text{font-family:'Great Vibes',cursive;font-size:clamp(26px,5vw,48px);color:#fff;text-shadow:0 12px 40px rgba(0,0,0,0.5);background:rgba(0,0,0,0.15);padding:18px 26px;border-radius:14px;}
+</style>
+</head>
+<body>
+<div class="bg-gradient" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<div class="stage">
+  <div class="card" id="card">
+    <div class="top-note" id="topNote">Make a wish — this one is for you</div>
+    <div class="greeting">
+      <h1>Happy Birthday, Toto Val 💕</h1>
+      <p class="sub">May this day bring you endless smiles</p>
+    </div>
+
+    <div class="photo-row" id="photoRow">
+      <div class="photo-circle" style="background-image:url('https://i.imgur.com/U0kI0Od.jpeg')"></div>
+      <div class="photo-circle" style="background-image:url('https://i.imgur.com/K0ZPv8V.jpeg')"></div>
+      <div class="photo-circle" style="background-image:url('https://i.imgur.com/vi9Vw6C.jpeg')"></div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:18px"></div>
+
+  <div class="controls" role="group" aria-label="Actions">
+    <button class="btn" id="popBtn">Pop Surprise 💝</button>
+    <button class="btn" id="memBtn">Memories 📸</button>
+  </div>
+
+</div>
+
+<div class="hearts" id="hearts"></div>
+<div class="confetti" id="confetti"></div>
+<div class="balloons" id="balloons"></div>
+
+<div class="final-outro" id="finalOutro"><div class="text">Happy Birthday Toto Val ❤️</div></div>
+
+<div class="footer">Made with love by Nyams ❤️</div>
+
+<!-- audio -->
+<audio id="bgAudio" preload="auto">
+  <source src="https://files.catbox.moe/qnvmh3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// helper
+function rand(min,max){return Math.random()*(max-min)+min;}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+// audio: play immediately, do not loop. Use localStorage to sync position across tabs.
+const AUDIO_KEY_POS = 'toto_audio_pos_v1';
+const AUDIO_KEY_PLAYING = 'toto_audio_playing_v1';
+const audio = document.getElementById('bgAudio');
+audio.volume = 0.6;
+audio.loop = false;
+
+// attempt to autoplay; if blocked, will start when user interacts
+function tryPlay(){ audio.play().catch(()=>{}); }
+tryPlay();
+
+// periodically store current time so other tabs can continue from near the same spot
+setInterval(()=>{ try{ localStorage.setItem(AUDIO_KEY_POS, String(audio.currentTime)); }catch(e){} }, 800);
+
+// when page gains focus, try to resume from stored position to make transitions smoother
+window.addEventListener('focus', ()=>{
+  try{
+    const pos = parseFloat(localStorage.getItem(AUDIO_KEY_POS) || '0');
+    if(!isNaN(pos) && Math.abs(audio.currentTime - pos) > 1.2){
+      audio.currentTime = Math.max(0, pos-0.3);
+    }
+    tryPlay();
+  }catch(e){}
+});
+
+// when audio ends, show final outro
+audio.addEventListener('ended', ()=>{
+  document.getElementById('finalOutro').classList.add('show');
+});
+
+// hearts: always drifting
+const heartsLayer = document.getElementById('hearts');
+function spawnDriftingHeart(){
+  const h = document.createElement('div');
+  h.className = 'heart';
+  const size = Math.round(Math.random()*18)+12;
+  h.style.width = size+'px'; h.style.height = size+'px';
+  const colors = ['#ff7fb3','#ff6b81','#ffb0d0','#ffc8e3','#ff9bb2'];
+  h.style.color = colors[Math.floor(Math.random()*colors.length)];
+  h.style.left = (Math.random()*95)+'%';
+  h.style.bottom = '-10%';
+  heartsLayer.appendChild(h);
+  const duration = (Math.random()*8)+10;
+  const start = performance.now();
+  const startLeft = parseFloat(h.style.left);
+  const drift = (Math.random()*20)-10;
+  function step(now){
+    const t = (now-start)/(duration*1000);
+    if(t>=1){ h.remove(); return; }
+    const progressY = t*100;
+    const curLeft = startLeft + drift*t;
+    h.style.transform = `translate3d(0, -${progressY}vh, 0)`;
+    h.style.left = curLeft + '%';
+    h.style.opacity = String(1-(t*0.85));
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+setInterval(spawnDriftingHeart,900);
+
+// create simple balloons/confetti similar to earlier
+const balloons = document.getElementById('balloons');
+const confetti = document.getElementById('confetti');
+const photos = ["https://i.imgur.com/U0kI0Od.jpeg","https://i.imgur.com/K0ZPv8V.jpeg","https://i.imgur.com/vi9Vw6C.jpeg"];
+function createBalloon(){
+  const b = document.createElement('div'); b.className='balloon';
+  const size = rand(64,110); b.style.width=size+'px'; b.style.height=Math.round(size*1.25)+'px';
+  b.style.left = rand(6,92)+'%';
+  const p = document.createElement('div'); p.className='photo'; p.style.backgroundImage = 'url('+pick(photos)+')';
+  b.appendChild(p); balloons.appendChild(b);
+  const duration = rand(8000,18000);
+  b.animate([{transform:'translateY(0) rotate(0deg)', opacity:1},{transform:`translateY(-120vh) rotate(${rand(-20,20)}deg)`, opacity:0.95}], {duration, easing:'linear'});
+  setTimeout(()=>b.remove(), duration+300);
+}
+setInterval(()=>{ if(Math.random()<0.6) createBalloon(); },2200);
+for(let i=0;i<6;i++) setTimeout(createBalloon, i*350);
+function createConfettiPiece(){ const el=document.createElement('div'); el.className='piece'; el.style.left=rand(2,98)+'%'; el.style.top=rand(-15,10)+'vh'; el.style.width=rand(6,12)+'px'; el.style.height=rand(8,18)+'px'; el.style.background=pick(['#ff6b81','#ffd166','#8bd3ff','#c7f9cc','#ffb86b']); confetti.appendChild(el); const dur=rand(2500,7200); el.animate([{transform:'translateY(0) rotate(0deg)', opacity:1},{transform:`translateY(120vh) rotate(${360+rand(0,360)}deg)`, opacity:0.95}], {duration:dur, easing:'linear'}); setTimeout(()=>el.remove(), dur+200); }
+setInterval(()=>{ for(let i=0;i<3;i++) createConfettiPiece(); }, 2200);
+
+// buttons behavior
+document.getElementById('popBtn').addEventListener('click', ()=>{
+  // open surprise in new tab and attempt to pass position via localStorage
+  localStorage.setItem(AUDIO_KEY_POS, String(audio.currentTime));
+  window.open('surprise.html', '_blank');
+});
+document.getElementById('memBtn').addEventListener('click', ()=>{
+  localStorage.setItem(AUDIO_KEY_POS, String(audio.currentTime));
+  window.open('memories.html', '_blank');
+});
+
+// when user clicks anywhere on card, spawn extra hearts there
+document.getElementById('card').addEventListener('click', (e)=>{
+  const rect = e.currentTarget.getBoundingClientRect();
+  const x = e.clientX, y = e.clientY;
+  spawnClickHearts(x,y,8);
+  try{ audio.play(); }catch(e){}
+});
+function spawnClickHearts(clientX,clientY,count=6){
+  const rect = document.getElementById('card').getBoundingClientRect();
+  for(let i=0;i<count;i++){
+    const h = document.createElement('div'); h.className='heart';
+    const size = Math.round(Math.random()*18)+10; h.style.width=size+'px'; h.style.height=size+'px';
+    const colors=['#ff7fb3','#ff6b81','#ffd1e0','#ffc8e3']; h.style.color = colors[Math.floor(Math.random()*colors.length)];
+    const x = ((clientX-rect.left)/rect.width)*100; const y = ((clientY-rect.top)/rect.height)*100;
+    h.style.left = x+'%'; h.style.bottom = (100-y)+'%'; hearts.appendChild(h);
+    const angle = Math.random()*Math.PI*2; const distance = 6+Math.random()*22; const duration = 1200+Math.random()*1400;
+    const start = performance.now();
+    function step(now){
+      const t = (now-start)/duration;
+      if(t>=1){ h.remove(); return; }
+      const dx = Math.cos(angle)*distance*t; const dy = (t*40)+(Math.random()*6);
+      h.style.transform = `translate3d(${dx}vh, -${dy}vh, 0) rotate(${t*360}deg)`;
+      h.style.opacity = String(1-t);
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+}
+
+// listen for storage updates so if another tab started the audio we can sync near position
+window.addEventListener('storage', (e)=>{
+  if(e.key===AUDIO_KEY_POS){
+    try{
+      const pos = parseFloat(e.newValue||'0');
+      if(!isNaN(pos) && Math.abs(audio.currentTime-pos)>1.2) audio.currentTime = Math.max(0,pos-0.3);
+      tryPlay();
+    }catch(e){}
+  }
+});
+
+</script>
+</body>
+</html>

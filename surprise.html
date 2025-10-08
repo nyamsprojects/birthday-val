@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Surprise — Toto Val 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--accent:#ff6b81;--soft:#ffdfe6;}
+html,body{height:100%;margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto;}
+body{background:var(--bg);-webkit-font-smoothing:antialiased;}
+.bg-gradient{position:fixed;inset:0;background: linear-gradient(120deg,#3b1642 0%, #6a2c6f 30%, #ff7fb3 60%, #ffd1e0 100%);background-size:200% 200%;animation:gradientShift 20s ease-in-out infinite;filter: blur(18px) saturate(110%);z-index:0;pointer-events:none;opacity:0.85;}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.vignette{position:fixed;inset:0;background: radial-gradient(60% 50% at 50% 30%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.25) 60%, rgba(0,0,0,0.6) 100%);z-index:1;pointer-events:none;}
+.stage{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;}
+.card{width:92%;max-width:760px;background:#ffdfe6;border-radius:18px;padding:28px;box-shadow:0 20px 80px rgba(0,0,0,0.45);text-align:center;color:#301020;}
+.card h2{margin:0 0 8px;font-family:'Great Vibes',cursive;font-size:32px;color:#6a163a;}
+.card .content{font-family:'Poppins',sans-serif;font-size:18px;line-height:1.45;color:#401a24;min-height:140px;}
+.controls{display:flex;gap:12px;justify-content:center;margin-top:18px;}
+.btn{background: linear-gradient(90deg,var(--accent),#ffb86b);color:#081020;padding:10px 16px;border-radius:999px;border:none;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,0.35);}
+.footer{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;color:rgba(255,255,255,0.85);font-size:13px;z-index:10;}
+</style>
+</head>
+<body>
+<div class="bg-gradient" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<div class="stage">
+  <div class="card" role="region" aria-labelledby="surpriseTitle">
+    <h2 id="surpriseTitle">A Letter for You</h2>
+    <div class="content" id="typedArea" aria-live="polite"></div>
+    <div class="controls">
+      <button class="btn" id="backBtn">Back to Main 💌</button>
+    </div>
+  </div>
+</div>
+
+<div class="footer">Made with love by Nyams ❤️</div>
+
+<!-- audio element (will sync position from localStorage) -->
+<audio id="bgAudio" preload="auto">
+  <source src="https://files.catbox.moe/qnvmh3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const AUDIO_KEY_POS = 'toto_audio_pos_v1';
+const audio = document.getElementById('bgAudio');
+audio.volume = 0.6; audio.loop = false;
+
+// sync start position from storage if available
+function initAudioFromStorage(){
+  try{
+    const pos = parseFloat(localStorage.getItem(AUDIO_KEY_POS) || '0');
+    if(!isNaN(pos) && pos>0){ audio.currentTime = Math.max(0, pos-0.3); }
+  }catch(e){}
+  audio.play().catch(()=>{});
+}
+initAudioFromStorage();
+window.addEventListener('storage', (e)=>{
+  if(e.key===AUDIO_KEY_POS){
+    try{ const pos = parseFloat(e.newValue||'0'); if(!isNaN(pos) && Math.abs(audio.currentTime-pos)>1.2) audio.currentTime = Math.max(0,pos-0.3); audio.play().catch(()=>{});}catch(e){}
+  }
+});
+// when song ends, show final outro on this page too
+audio.addEventListener('ended', ()=>{
+  const el = document.createElement('div'); el.style.fontFamily="'Great Vibes',cursive"; el.style.fontSize='34px'; el.style.color='#401a24'; el.style.padding='18px 22px'; el.textContent = 'Happy Birthday Toto Val ❤️'; const area = document.getElementById('typedArea'); area.innerHTML=''; area.appendChild(el);
+});
+
+// typing effect (original message retained)
+const loveLetter = [
+  "My dearest Toto Val,",
+  "In every quiet moment I find the echo of your laughter; in every dawn I see the warmth of your smile.",
+  "You are the gentle song that steadies my heart and the bright light that paints my days with hope.",
+  "Tonight, I wish you dreams soft as petals, and mornings that bring you closer to all the joy you deserve.",
+  "May we keep writing our story — hand in hand, heart with heart.",
+  "Happy Birthday, my love. Forever yours. 💖"
+];
+const container = document.getElementById('typedArea');
+let typingActive=false;
+
+function typeLoop(lines, container, charSpeed=46, linePause=700, loopPause=4500){
+  let lineIndex=0; let charIndex=0; container.textContent='';
+  function step(){
+    if(!typingActive) return;
+    if(lineIndex < lines.length){
+      const prev = lines.slice(0,lineIndex).join('\n');
+      container.textContent = prev + (lineIndex ? '\n' : '') + lines[lineIndex].slice(0,charIndex);
+      charIndex++;
+      if(charIndex > lines[lineIndex].length){
+        charIndex=0; lineIndex++; setTimeout(step, linePause);
+      } else {
+        setTimeout(step, charSpeed + Math.round(Math.random()*10));
+      }
+    } else {
+      setTimeout(()=>{ if(!typingActive) return; container.textContent=''; lineIndex=0; charIndex=0; setTimeout(step,300); }, loopPause);
+    }
+  }
+  step();
+}
+
+document.getElementById('backBtn').addEventListener('click', ()=>{ window.open('index.html','_self'); });
+
+// start typing when user clicks anywhere or presses the pop button (we'll also auto-start here)
+function startTyping(){ if(!typingActive){ typingActive=true; typeLoop(loveLetter, container, 46, 720, 5200);} }
+startTyping();
+
+// keep syncing position back to storage so other tabs can pick up close to same spot
+setInterval(()=>{ try{ localStorage.setItem(AUDIO_KEY_POS, String(audio.currentTime)); }catch(e){} }, 800);
+
+</script>
+</body>
+</html>
